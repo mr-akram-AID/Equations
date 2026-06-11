@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AID Math Explorer | Mr. Akram</title>
+    <style>
+        :root {
+            --bg: #0a0f1a;
+            --card: #111b2a;
+            --emerald: #2ecc71;
+            --emerald-light: #5dfc9e;
+            --purple: #8e44ad;
+            --coral: #e8735a;
+            --text: #e8e8e8;
+            --text-secondary: #b0b8c6;
+            --font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            --radius: 18px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font);
+            background: radial-gradient(ellipse at 30% 20%, #1a2a3a 0%, #0a0f1a 70%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 720px;
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 640px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 28px 22px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            animation: fadeSlideIn 0.5s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+        }
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            70% {
+                transform: scale(0.94);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-6px);
+            }
+            50% {
+                transform: translateX(6px);
+            }
+            75% {
+                transform: translateX(-4px);
+            }
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-40px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(130px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0.6);
+                opacity: 0.4;
+            }
+        }
+        @keyframes popBurst {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+        @keyframes shimmerGreen {
+            0%,
+            100% {
+                background-position: -200% center;
+            }
+            50% {
+                background-position: 200% center;
+            }
+        }
+        .logo-aid {
+            font-size: 3em;
+            font-weight: 900;
+            letter-spacing: 5px;
+            background: linear-gradient(135deg, #2ecc71, #5dfc9e, #27ae60, #5dfc9e);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerGreen 3s ease infinite;
+            display: inline-block;
+        }
+        .logo-compass {
+            font-size: 2.5em;
+            display: inline-block;
+            margin: 0 8px;
+        }
+        .logo-subtitle {
+            font-size: 0.85em;
+            color: #b0b8c6;
+            letter-spacing: 2px;
+            margin-top: -6px;
+            font-style: italic;
+            opacity: 0.85;
+        }
+        .logo-subtitle span {
+            color: var(--emerald-light);
+            font-weight: 700;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 1px;
+            transition: all 0.25s;
+            font-family: var(--font);
+            margin: 6px;
+            outline: none;
+        }
+        .btn-emerald {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #0a0f1a;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35);
+        }
+        .btn-emerald:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(46, 204, 113, 0.5);
+        }
+        .btn-purple {
+            background: linear-gradient(135deg, #8e44ad, #732d91);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(142, 68, 173, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--emerald);
+            color: var(--emerald-light);
+        }
+        .btn-outline:hover {
+            background: rgba(46, 204, 113, 0.1);
+        }
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.95em;
+            border-radius: 22px;
+        }
+        .input-name {
+            width: 100%;
+            max-width: 350px;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 1.2em;
+            text-align: center;
+            font-family: var(--font);
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        .input-name:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .topics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        @media (max-width: 500px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo-aid {
+                font-size: 2.2em;
+            }
+            .screen {
+                padding: 20px 12px;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.95em;
+            }
+            canvas.interactive-canvas {
+                width: 100% !important;
+                height: auto !important;
+            }
+        }
+        .topic-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 16px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .topic-card:hover {
+            border-color: var(--emerald);
+            background: rgba(46, 204, 113, 0.08);
+            transform: translateY(-3px);
+        }
+        .topic-num {
+            font-size: 0.75em;
+            color: var(--emerald-light);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .topic-title {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .score-badge {
+            background: var(--emerald);
+            color: #0a0f1a;
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-weight: 800;
+        }
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--emerald);
+            border-radius: 10px;
+            transition: width 0.4s;
+        }
+        .question-text {
+            font-size: 1.25em;
+            font-weight: 700;
+            margin: 14px 0;
+            color: #fff;
+            line-height: 1.4;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        @media (max-width: 420px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .question-text {
+                font-size: 1.1em;
+            }
+        }
+        .option-btn {
+            padding: 16px 14px;
+            border-radius: var(--radius-sm);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e0e0e0;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            font-family: var(--font);
+        }
+        .option-btn:hover {
+            border-color: var(--emerald-light);
+            background: rgba(46, 204, 113, 0.1);
+        }
+        .option-btn.correct-flash {
+            border-color: var(--emerald) !important;
+            background: rgba(46, 204, 113, 0.25) !important;
+            animation: pulse 0.5s;
+        }
+        .option-btn.wrong-flash {
+            border-color: var(--coral) !important;
+            background: rgba(232, 115, 90, 0.25) !important;
+            animation: shake 0.5s;
+        }
+        .option-btn:disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .interactive-area {
+            position: relative;
+            margin: 10px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        canvas.interactive-canvas {
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            cursor: crosshair;
+            max-width: 100%;
+            touch-action: manipulation;
+        }
+        .feedback-msg {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin: 8px 0;
+            min-height: 28px;
+        }
+        .feedback-msg.correct {
+            color: #2ecc71;
+        }
+        .feedback-msg.wrong {
+            color: #e8735a;
+        }
+        .step-by-step {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin: 10px 0;
+            text-align: left;
+            font-size: 0.9em;
+            color: #c0c6d4;
+            line-height: 1.6;
+            border-left: 3px solid var(--emerald);
+        }
+        .mini-game-area {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            margin: 10px 0;
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+        }
+        .bubble,
+        .gem-item,
+        .star-item {
+            position: absolute;
+            font-size: 2.8em;
+            cursor: pointer;
+            pointer-events: auto;
+            z-index: 2;
+            animation: floatUp linear forwards;
+        }
+        .bubble:active,
+        .gem-item:active,
+        .star-item:active {
+            transform: scale(1.4);
+        }
+        .bubble.popped,
+        .gem-item.popped,
+        .star-item.popped {
+            animation: popBurst 0.35s ease forwards;
+            pointer-events: none;
+        }
+        .mini-timer {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            font-weight: 800;
+            font-size: 1.4em;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 5;
+        }
+        .mini-score-pop {
+            position: absolute;
+            top: 10px;
+            left: 16px;
+            font-weight: 800;
+            font-size: 1.2em;
+            color: var(--emerald-light);
+            background: rgba(0, 0, 0, 0.65);
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 5;
+        }
+        .certificate {
+            background: linear-gradient(135deg, #111b2a, #1a2a3a);
+            border: 4px double var(--emerald);
+            border-radius: var(--radius);
+            padding: 24px 18px;
+            text-align: center;
+            color: #fff;
+        }
+        .certificate h2 {
+            font-size: 1.7em;
+            color: var(--emerald-light);
+        }
+        .student-name {
+            font-size: 2em;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+        .cert-score {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--emerald);
+        }
+        .signature {
+            margin-top: 18px;
+            font-style: italic;
+            color: #b0b8c6;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 12px;
+        }
+        .signature strong {
+            color: var(--emerald-light);
+            font-size: 1.3em;
+            font-style: normal;
+            letter-spacing: 2px;
+        }
+        .leaderboard {
+            margin: 14px 0;
+            text-align: left;
+        }
+        .lb-row {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 5px 0;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .lb-row.gold-row {
+            background: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.25);
+        }
+        .lb-row.silver-row {
+            background: rgba(180, 180, 190, 0.08);
+            border: 1px solid rgba(180, 180, 190, 0.2);
+        }
+        .lb-row.bronze-row {
+            background: rgba(180, 130, 80, 0.08);
+            border: 1px solid rgba(180, 130, 80, 0.2);
+        }
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall 1.2s ease-in forwards;
+            font-size: 1.5em;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- Welcome -->
+        <div class="screen active" id="screenWelcome">
+            <div><span class="logo-compass">🧭</span><span class="logo-aid">AID</span><span class="logo-compass">🗺️</span></div>
+            <div class="logo-subtitle">Math Explorer · with <span>Mr. Akram</span></div>
+            <p style="font-size:1.05em;color:#b0b8c6;margin:14px 0;">⚖️ Equations · Inequalities · Patterns · Graphs</p>
+            <p style="font-size:0.85em;color:#666;">Solve, plot & discover math relationships!</p>
+            <button class="btn btn-emerald" id="btnStartAdventure">🚀 Begin Exploring</button>
+        </div>
+        <!-- Name Entry -->
+        <div class="screen" id="screenNameEntry">
+            <div style="font-size:2em;">🧭 <span style="color:var(--emerald-light);font-weight:900;">AID</span> 🗺️</div>
+            <div class="logo-subtitle">with <span>Mr. Akram</span></div>
+            <h3 style="color:#e0e0e0;margin:12px 0;">What's your name, Explorer? 🧭</h3>
+            <input type="text" class="input-name" id="studentNameInput" placeholder="Your Name Here..." maxlength="30" autocomplete="off">
+            <div style="margin-top:18px;"><button class="btn btn-emerald" id="btnConfirmName">Let's Explore! 🗺️</button></div>
+            <p id="nameError" style="color:#e8735a;font-size:0.85em;min-height:20px;margin-top:6px;"></p>
+        </div>
+        <!-- Topics -->
+        <div class="screen" id="screenTopics">
+            <div style="font-size:1.4em;">🧭 <span style="color:var(--emerald-light);font-weight:900;">AID</span></div>
+            <div class="logo-subtitle">Welcome, <span id="displayNameTopics"></span>!</div>
+            <h3 style="color:#e0e0e0;margin:10px 0;">Choose Your Topic 📚</h3>
+            <div class="topics-grid" id="topicsGrid"></div>
+            <button class="btn btn-outline btn-sm" id="btnChangeName" style="margin-top:16px;">↩ Change Name</button>
+        </div>
+        <!-- Quiz -->
+        <div class="screen" id="screenQuiz">
+            <div class="quiz-header">
+                <span class="score-badge">⭐ <span id="quizScore">0</span>/10</span>
+                <span class="question-counter">Q<span id="qNum">1</span>/10</span>
+                <span style="color:#b0b8c6;font-size:0.85em;" id="quizTopicLabel"></span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:0%;"></div></div>
+            <div class="question-text" id="questionText"></div>
+            <div id="mcOptions" class="options-grid"></div>
+            <div id="interactiveContainer" class="interactive-area hidden"></div>
+            <button class="btn btn-emerald btn-sm hidden" id="btnCheckInteractive">✅ Check Answer</button>
+            <div class="feedback-msg" id="feedbackMsg"></div>
+            <div class="step-by-step hidden" id="stepByStep"></div>
+            <button class="btn btn-purple btn-sm hidden" id="nextBtn">Next Question ➡</button>
+        </div>
+        <!-- Mini Game -->
+        <div class="screen" id="screenMiniGame">
+            <h3 style="color:#fff;" id="miniGameTitle">🎈 Mini Game! 🎈</h3>
+            <p style="color:#b0b8c6;" id="miniGameDesc">Catch as many as you can!</p>
+            <div class="mini-game-area" id="miniGameArea">
+                <span class="mini-timer" id="miniTimer">15s</span>
+                <span class="mini-score-pop">💥 <span id="miniPopCount">0</span></span>
+            </div>
+        </div>
+        <!-- Results -->
+        <div class="screen" id="screenResults">
+            <h2 style="color:var(--emerald-light);">🗺️ Expedition Complete! 🗺️</h2>
+            <p style="font-size:1.3em;">Your Score: <strong style="color:var(--emerald);font-size:1.8em;" id="resultsScore"></strong></p>
+            <div class="leaderboard" id="leaderboardArea"></div>
+            <div class="btn-row">
+                <button class="btn btn-emerald btn-sm" id="btnRetry">🔄 Retry Topic</button>
+                <button class="btn btn-purple btn-sm" id="btnAllTopics">📚 All Topics</button>
+                <button class="btn btn-outline btn-sm" id="btnViewCertificate">🎓 Certificate</button>
+                <button class="btn btn-outline btn-sm" id="btnHome">🏠 Home</button>
+            </div>
+        </div>
+        <!-- Certificate -->
+        <div class="screen" id="screenCertificate">
+            <div class="certificate" id="certificateContent">
+                <h2>🏆 Certificate of Achievement 🏆</h2>
+                <p>This certifies that the explorer</p>
+                <div class="student-name" id="certStudentName"></div>
+                <p>mastered the math terrain with a score of</p>
+                <div class="cert-score" id="certScore"></div>
+                <p>out of 10!</p>
+                <div class="signature">Signed,<br><strong>Mr. Akram</strong><br><span style="font-size:0.7em;">AID Math Explorer Academy</span></div>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-emerald btn-sm" id="btnPrint">🖨️ Print / Save</button>
+                <button class="btn btn-outline btn-sm" id="btnBackToResults">↩ Back to Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = null;
+
+            function ensureAudio() { if (!audioCtx) audioCtx = new AudioCtx(); if (audioCtx.state === 'suspended') audioCtx
+                .resume(); }
+
+            function playTone(f, t, d, v = 0.14, r = true) {
+                try {
+                    ensureAudio();
+                    const o = audioCtx.createOscillator(),
+                        g = audioCtx.createGain();
+                    o.type = t;
+                    o.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    g.gain.setValueAtTime(v, audioCtx.currentTime);
+                    if (r) g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.start();
+                    o.stop(audioCtx.currentTime + d);
+                } catch (e) {}
+            }
+
+            function soundCorrect() { playTone(600, 'triangle', 0.15);
+                setTimeout(() => playTone(750, 'triangle', 0.15), 100);
+                setTimeout(() => playTone(900, 'triangle', 0.2), 200); }
+
+            function soundWrong() { playTone(180, 'sawtooth', 0.2);
+                setTimeout(() => playTone(140, 'sawtooth', 0.22), 100); }
+
+            function soundPop() { playTone(700, 'triangle', 0.05);
+                setTimeout(() => playTone(450, 'triangle', 0.05), 40); }
+
+            function soundCheer() { [600, 750, 900, 1100].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.18),
+                    i * 100)); }
+
+            let studentName = '',
+                currentTopicIndex = -1,
+                currentQuestionIndex = 0,
+                score = 0,
+                answered = false,
+                miniGameActive = false;
+            let miniInterval = null,
+                spawnInterval = null,
+                miniPopCount = 0,
+                miniTimerSec = 15;
+            let interactiveCanvasData = null;
+
+            function showScreen(id) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const el = document.getElementById(id);
+                if (el) { el.classList.add('active');
+                    el.style.animation = 'none';
+                    el.offsetHeight;
+                    el.style.animation = 'fadeSlideIn 0.5s ease'; }
+            }
+
+            function goToNameEntry() { document.getElementById('studentNameInput').value = '';
+                document.getElementById('nameError').textContent = '';
+                showScreen('screenNameEntry');
+                setTimeout(() => document.getElementById('studentNameInput').focus(), 400); }
+
+            function confirmName() {
+                const n = document.getElementById('studentNameInput').value.trim();
+                if (!n || n.length < 2) { document.getElementById('nameError').textContent =
+                        'Please enter a valid name (at least 2 letters).'; return; }
+                studentName = n;
+                document.getElementById('nameError').textContent = '';
+                goToTopics();
+            }
+
+            function goToTopics() { document.getElementById('displayNameTopics').textContent = studentName;
+                buildTopicsGrid();
+                showScreen('screenTopics'); }
+
+            function goBackToWelcome() { studentName = '';
+                currentTopicIndex = -1;
+                showScreen('screenWelcome'); }
+
+            const topics = [
+                { id: '4-1', title: 'Understand Equations & Solutions', icon: '⚖️', num: '4-1' },
+                { id: '4-2', title: 'Apply Properties of Equality', icon: '🔗', num: '4-2' },
+                { id: '4-3', title: 'Write & Solve Addition/Subtraction Equations', icon: '➕', num: '4-3' },
+                { id: '4-4', title: 'Write & Solve Multiplication/Division Equations', icon: '✖️', num: '4-4' },
+                { id: '4-5', title: 'Write & Solve Equations with Rational Numbers', icon: '🔢', num: '4-5' },
+                { id: '4-6', title: 'Understand & Write Inequalities', icon: '📉', num: '4-6' },
+                { id: '4-7', title: 'Solve Inequalities', icon: '🎯', num: '4-7' },
+                { id: '4-8', title: 'Dependent & Independent Variables', icon: '🔗', num: '4-8' },
+                { id: '4-9', title: 'Use Patterns to Write & Solve Equations', icon: '🔄', num: '4-9' },
+                { id: '4-10', title: 'Relate Tables, Graphs & Equations', icon: '📊', num: '4-10' },
+            ];
+
+            const allQuestions = {
+                '4-1': [
+                    { type: 'mc', q: 'Which is a solution to x + 3 = 7?', opts: ['x=4', 'x=10', 'x=3', 'x=7'],
+                        correct: 0, expl: 'x + 3 = 7 → x = 7 − 3 = 4. Check: 4 + 3 = 7 ✓' },
+                    { type: 'mc', q: 'What makes an equation true?', opts: ['Both sides equal', 'One side bigger',
+                            'Has a variable', 'Has numbers'
+                        ], correct: 0, expl: 'An equation is true when the left side equals the right side.' },
+                    { type: 'mc', q: 'Solve: y − 2 = 5', opts: ['y=7', 'y=3', 'y=5', 'y=10'], correct: 0,
+                        expl: 'y − 2 = 5 → y = 5 + 2 = 7.' },
+                    { type: 'mc', q: 'Is x=3 a solution to 2x = 6?', opts: ['Yes', 'No', 'Sometimes', 'Maybe'],
+                        correct: 0, expl: '2×3 = 6, so yes! x=3 makes the equation true.' },
+                    { type: 'mc', q: 'What does the equal sign mean?', opts: ['Both sides same value',
+                            'Left is greater', 'Right is greater', 'Multiply'
+                        ], correct: 0, expl: 'The equal sign means both sides have the same value.' },
+                    { type: 'mc', q: 'Solve: a + 9 = 9', opts: ['a=0', 'a=9', 'a=18', 'a=1'], correct: 0,
+                        expl: 'a + 9 = 9 → a = 9 − 9 = 0.' },
+                    { type: 'mc', q: 'Which equation has solution n=5?', opts: ['n + 2 = 7', 'n + 3 = 9', 'n − 1 = 3',
+                            '2n = 12'
+                        ], correct: 0, expl: '5 + 2 = 7 ✓. The others give different values.' },
+                    { type: 'mc', q: 'Solve: 8 = m + 3', opts: ['m=5', 'm=11', 'm=8', 'm=3'], correct: 0,
+                        expl: '8 = m + 3 → m = 8 − 3 = 5.' },
+                    { type: 'mc', q: 'A solution makes the equation...', opts: ['True', 'False', 'Bigger',
+                        'Smaller'], correct: 0,
+                    expl: 'A solution is a value that makes the equation true.' },
+                    { type: 'mc', q: 'Solve: p − 4 = 0', opts: ['p=4', 'p=0', 'p=−4', 'p=1'], correct: 0,
+                        expl: 'p − 4 = 0 → p = 4.' },
+                ],
+                '4-2': [
+                    { type: 'mc', q: 'If a = b, what can we add to both sides?', opts: ['Same number', 'Different number',
+                            'Zero only', 'Nothing'
+                        ], correct: 0, expl: 'Addition Property: You can add the same number to both sides.' },
+                    { type: 'mc', q: 'If x = y, then x + 5 = ?', opts: ['y + 5', 'y − 5', '5y', 'y'], correct: 0,
+                        expl: 'Add 5 to both sides: x + 5 = y + 5.' },
+                    { type: 'mc', q: 'Which property: If a = b, then a × c = b × c?', opts: ['Multiplication',
+                            'Addition', 'Subtraction', 'Division'
+                        ], correct: 0, expl: 'Multiplication Property of Equality.' },
+                    { type: 'mc', q: 'If 3x = 12, divide both sides by?', opts: ['3', '12', '4', '2'], correct: 0,
+                        expl: 'To isolate x, divide both sides by 3: 3x/3 = 12/3 → x = 4.' },
+                    { type: 'mc', q: 'What keeps an equation balanced?', opts: ['Same operation both sides',
+                            'Only add', 'Only multiply', 'Guess'
+                        ], correct: 0, expl: 'Doing the same operation on both sides keeps it balanced.' },
+                    { type: 'mc', q: 'If m = n, then m − 7 = ?', opts: ['n − 7', 'n + 7', '7n', '7'], correct: 0,
+                        expl: 'Subtract 7 from both sides: m − 7 = n − 7.' },
+                    { type: 'mc', q: 'To solve 4k = 20, what do we do?', opts: ['Divide by 4', 'Add 4',
+                            'Subtract 4', 'Multiply by 4'
+                        ], correct: 0, expl: 'Divide both sides by 4: k = 20/4 = 5.' },
+                    { type: 'mc', q: 'If p = q, then p/2 = ?', opts: ['q/2', '2q', 'q+2', 'q−2'], correct: 0,
+                        expl: 'Divide both sides by 2: p/2 = q/2.' },
+                    { type: 'mc', q: 'Which property lets us add 3 to both sides?', opts: ['Addition Property',
+                            'Multiplication', 'Reflexive', 'Symmetric'
+                        ], correct: 0, expl: 'Addition Property of Equality.' },
+                    { type: 'mc', q: 'If a = b and b = c, then a = c. This is...', opts: ['Transitive', 'Reflexive',
+                            'Symmetric', 'Addition'
+                        ], correct: 0, expl: 'Transitive Property: if a=b and b=c, then a=c.' },
+                ],
+                '4-3': [
+                    { type: 'mc', q: 'Solve: x + 6 = 14', opts: ['x=8', 'x=20', 'x=6', 'x=14'], correct: 0,
+                        expl: 'Subtract 6: x = 14 − 6 = 8.' },
+                    { type: 'mc', q: 'A number plus 7 equals 15. Find the number.', opts: ['8', '22', '7', '15'],
+                        correct: 0, expl: 'n + 7 = 15 → n = 15 − 7 = 8.' },
+                    { type: 'mc', q: 'Solve: y − 5 = 12', opts: ['y=17', 'y=7', 'y=12', 'y=5'], correct: 0,
+                        expl: 'Add 5: y = 12 + 5 = 17.' },
+                    { type: 'mc', q: 'Write equation: 9 less than a number is 4.', opts: ['n − 9 = 4', '9 − n = 4',
+                            'n + 9 = 4', '9n = 4'
+                        ], correct: 0, expl: '"Less than" means subtract: n − 9 = 4.' },
+                    { type: 'mc', q: 'Solve: 10 = p + 3', opts: ['p=7', 'p=13', 'p=10', 'p=3'], correct: 0,
+                        expl: '10 = p + 3 → p = 10 − 3 = 7.' },
+                    { type: 'mc', q: 'A number decreased by 8 is 2. Find it.', opts: ['10', '6', '2', '8'], correct: 0,
+                        expl: 'n − 8 = 2 → n = 10.' },
+                    { type: 'mc', q: 'Solve: m + 4 = 4', opts: ['m=0', 'm=4', 'm=8', 'm=1'], correct: 0,
+                        expl: 'm + 4 = 4 → m = 0.' },
+                    { type: 'mc', q: 'Write: The sum of a number and 11 is 20.', opts: ['x + 11 = 20', '11x = 20',
+                            'x − 11 = 20', 'x = 20 + 11'
+                        ], correct: 0, expl: 'Sum means addition: x + 11 = 20.' },
+                    { type: 'mc', q: 'Solve: k − 3 = 9', opts: ['k=12', 'k=6', 'k=9', 'k=3'], correct: 0,
+                        expl: 'Add 3: k = 9 + 3 = 12.' },
+                    { type: 'mc', q: 'After adding 5, a number becomes 13. What was it?', opts: ['8', '18', '5',
+                        '13'], correct: 0, expl: 'n + 5 = 13 → n = 8.' },
+                ],
+                '4-4': [
+                    { type: 'mc', q: 'Solve: 3x = 18', opts: ['x=6', 'x=15', 'x=21', 'x=3'], correct: 0,
+                        expl: 'Divide by 3: x = 18/3 = 6.' },
+                    { type: 'mc', q: 'Twice a number is 14. Find it.', opts: ['7', '28', '12', '14'], correct: 0,
+                        expl: '2n = 14 → n = 7.' },
+                    { type: 'mc', q: 'Solve: y/4 = 5', opts: ['y=20', 'y=9', 'y=1', 'y=5'], correct: 0,
+                        expl: 'Multiply by 4: y = 5 × 4 = 20.' },
+                    { type: 'mc', q: 'Write: The product of 5 and a number is 25.', opts: ['5n = 25', 'n/5 = 25',
+                            '5 + n = 25', 'n − 5 = 25'
+                        ], correct: 0, expl: 'Product means multiply: 5n = 25.' },
+                    { type: 'mc', q: 'Solve: 4m = 0', opts: ['m=0', 'm=4', 'm=1', 'm=−4'], correct: 0,
+                        expl: '4m = 0 → m = 0/4 = 0.' },
+                    { type: 'mc', q: 'A number divided by 3 equals 7. Find it.', opts: ['21', '10', '4', '7'],
+                    correct: 0,
+                        expl: 'n/3 = 7 → n = 21.' },
+                    { type: 'mc', q: 'Solve: 12 = 2k', opts: ['k=6', 'k=24', 'k=10', 'k=2'], correct: 0,
+                        expl: '12 = 2k → k = 6.' },
+                    { type: 'mc', q: 'Write: Half a number is 9.', opts: ['n/2 = 9', '2n = 9', 'n + 2 = 9', 'n − 2 = 9'],
+                        correct: 0, expl: 'Half means divided by 2: n/2 = 9.' },
+                    { type: 'mc', q: 'Solve: 5t = 35', opts: ['t=7', 't=30', 't=40', 't=5'], correct: 0,
+                        expl: 't = 35/5 = 7.' },
+                    { type: 'mc', q: '3 times a number is 27. What is it?', opts: ['9', '24', '30', '3'], correct: 0,
+                        expl: '3n = 27 → n = 9.' },
+                ],
+                '4-5': [
+                    { type: 'mc', q: 'Solve: x + 2.5 = 7', opts: ['x=4.5', 'x=9.5', 'x=5', 'x=2.5'], correct: 0,
+                        expl: 'x = 7 − 2.5 = 4.5.' },
+                    { type: 'mc', q: 'Solve: y − 1.2 = 3.8', opts: ['y=5.0', 'y=2.6', 'y=4.0', 'y=3.0'], correct: 0,
+                        expl: 'y = 3.8 + 1.2 = 5.0.' },
+                    { type: 'mc', q: 'Solve: 2.5x = 10', opts: ['x=4', 'x=25', 'x=5', 'x=2.5'], correct: 0,
+                        expl: 'x = 10/2.5 = 4.' },
+                    { type: 'numberline', q: 'Click on the number line to show the solution to x + 1 = 3 (place at 2).',
+                        correctX: 2, range: [-1, 5],
+                        expl: 'x + 1 = 3 → x = 2. Place the point at 2 on the number line.' },
+                    { type: 'mc', q: 'Solve: m/1.5 = 2', opts: ['m=3', 'm=0.5', 'm=1.5', 'm=2'], correct: 0,
+                        expl: 'm = 2 × 1.5 = 3.' },
+                    { type: 'numberline', q: 'Click to show the solution to n − 0.5 = 1.5 (place at 2).',
+                    correctX: 2,
+                        range: [-1, 4], expl: 'n − 0.5 = 1.5 → n = 2. Place at 2.' },
+                    { type: 'mc', q: 'Solve: 0.6p = 3', opts: ['p=5', 'p=1.8', 'p=3.6', 'p=0.2'], correct: 0,
+                        expl: 'p = 3/0.6 = 5.' },
+                    { type: 'numberline', q: 'Click to show where x is if 3x = 9 (place at 3).', correctX: 3,
+                        range: [0, 6], expl: '3x = 9 → x = 3. Place the point at 3.' },
+                    { type: 'mc', q: 'A number plus 3.25 equals 7.25. Find it.', opts: ['4.0', '10.5', '3.25',
+                        '7.25'], correct: 0, expl: 'n + 3.25 = 7.25 → n = 4.0.' },
+                    { type: 'mc', q: 'Solve: k ÷ 0.5 = 8', opts: ['k=4', 'k=16', 'k=8', 'k=0.5'], correct: 0,
+                        expl: 'k = 8 × 0.5 = 4.' },
+                ],
+                '4-6': [
+                    { type: 'mc', q: 'Which symbol means "greater than"?', opts: ['>', '<', '=', '≥'], correct: 0,
+                        expl: '> means greater than. The open side faces the larger number.' },
+                    { type: 'mc', q: 'Write: x is less than 5.', opts: ['x < 5', 'x > 5', 'x = 5', 'x ≥ 5'],
+                    correct: 0,
+                        expl: '"Less than" uses the < symbol: x < 5.' },
+                    { type: 'numberline', q: 'Click on the number line where x > 3 starts. Place at 3 (open circle).',
+                        correctX: 3, range: [0, 6],
+                        expl: 'x > 3 means all numbers greater than 3. The boundary is at 3 (open circle).' },
+                    { type: 'mc', q: 'Which inequality means "at least 10"?', opts: ['x ≥ 10', 'x > 10', 'x < 10',
+                            'x ≤ 10'
+                        ], correct: 0, expl: '"At least" means greater than or equal to: x ≥ 10.' },
+                    { type: 'mc', q: 'Is 4 a solution to x < 5?', opts: ['Yes', 'No', 'Only if x=4', 'Never'],
+                        correct: 0, expl: '4 < 5 is true, so yes.' },
+                    { type: 'numberline', q: 'Click where x ≤ 2 ends. Place at 2 (closed circle).', correctX: 2,
+                        range: [-1, 5],
+                        expl: 'x ≤ 2 includes 2 and everything less. The boundary is at 2 (closed).' },
+                    { type: 'mc', q: 'Write: A number is at most 7.', opts: ['x ≤ 7', 'x ≥ 7', 'x < 7', 'x > 7'],
+                        correct: 0, expl: '"At most" means less than or equal to: x ≤ 7.' },
+                    { type: 'mc', q: 'Which values satisfy x > 0?', opts: ['All positive numbers', 'All numbers',
+                            'Only zero', 'Negative numbers'
+                        ], correct: 0, expl: 'x > 0 means all numbers greater than zero (positive).' },
+                    { type: 'mc', q: 'The inequality x ≥ −1 includes...', opts: ['−1 and greater', 'Only greater than −1',
+                            'Only −1', 'Less than −1'
+                        ], correct: 0, expl: '≥ means "greater than or equal to," so −1 is included.' },
+                    { type: 'mc', q: 'Write: Temperature t is below freezing (32°F).', opts: ['t < 32', 't > 32',
+                            't = 32', 't ≥ 32'
+                        ], correct: 0, expl: 'Below 32 means less than: t < 32.' },
+                ],
+                '4-7': [
+                    { type: 'mc', q: 'Solve: x + 3 > 7', opts: ['x > 4', 'x < 4', 'x > 10', 'x = 4'], correct: 0,
+                        expl: 'x + 3 > 7 → x > 7 − 3 → x > 4.' },
+                    { type: 'mc', q: 'Solve: 2y ≤ 10', opts: ['y ≤ 5', 'y ≥ 5', 'y < 5', 'y > 5'], correct: 0,
+                        expl: 'Divide by 2: y ≤ 5.' },
+                    { type: 'numberline', q: 'Click to show the solution to x < 2 on the number line. Place at 2.',
+                        correctX: 2, range: [-2, 5],
+                        expl: 'x < 2 means all numbers less than 2. Boundary at 2 (open).' },
+                    { type: 'mc', q: 'Solve: m − 4 ≥ 3', opts: ['m ≥ 7', 'm ≤ 7', 'm ≥ 1', 'm ≤ 1'], correct: 0,
+                        expl: 'Add 4: m ≥ 7.' },
+                    { type: 'mc', q: 'Solve: 3x < 15', opts: ['x < 5', 'x > 5', 'x ≤ 5', 'x = 5'], correct: 0,
+                        expl: 'Divide by 3: x < 5.' },
+                    { type: 'numberline', q: 'Click to show x ≥ −1. Place at −1 (closed).', correctX: -1,
+                    range: [-4,
+                        3
+                    ], expl: 'x ≥ −1 includes −1 and all numbers greater. Boundary at −1 (closed).' },
+                    { type: 'mc', q: 'Solve: 4 + k > 6', opts: ['k > 2', 'k < 2', 'k > 10', 'k = 2'], correct: 0,
+                        expl: 'k > 6 − 4 → k > 2.' },
+                    { type: 'mc', q: 'Solve: p/2 ≤ 6', opts: ['p ≤ 12', 'p ≥ 12', 'p ≤ 3', 'p ≥ 3'], correct: 0,
+                        expl: 'Multiply by 2: p ≤ 12.' },
+                    { type: 'mc', q: 'Which is a solution to 5x > 20?', opts: ['x=5', 'x=4', 'x=3', 'x=2'],
+                    correct: 0,
+                        expl: '5×5=25 > 20 ✓. 5×4=20, not greater. So x=5 works.' },
+                    { type: 'mc', q: 'Solve: −3 + n < 2', opts: ['n < 5', 'n > 5', 'n < −1', 'n > −1'],
+                    correct: 0,
+                        expl: 'Add 3: n < 5.' },
+                ],
+                '4-8': [
+                    { type: 'mc', q: 'The cost depends on the number of items. Which is independent?',
+                        opts: ['Number of items', 'Cost', 'Both', 'Neither'], correct: 0,
+                        expl: 'The number of items is independent (input). Cost depends on it (output).' },
+                    { type: 'mc', q: 'y = 2x. If x is input, what is y?', opts: ['Output (dependent)',
+                            'Input (independent)', 'Constant', 'Equation'
+                        ], correct: 0, expl: 'y depends on x, so y is the dependent variable (output).' },
+                    { type: 'mc', q: 'Distance traveled depends on time. Which is dependent?', opts: ['Distance',
+                            'Time', 'Speed', 'Both'
+                        ], correct: 0, expl: 'Distance depends on time. Distance = dependent variable.' },
+                    { type: 'mc', q: 'In h = 3t + 5, if t changes, what happens to h?', opts: ['h changes',
+                            'h stays same', 't changes', 'Nothing'
+                        ], correct: 0, expl: 'h depends on t. When t changes, h changes too.' },
+                    { type: 'mc', q: 'Total pay = hours × rate. Independent variable?', opts: ['Hours', 'Total pay',
+                            'Rate', 'Both'
+                        ], correct: 0, expl: 'Hours worked is the independent variable (you choose it).' },
+                    { type: 'mc', q: 'The independent variable goes on which axis?', opts: ['x-axis', 'y-axis',
+                            'Both', 'Neither'
+                        ], correct: 0, expl: 'Independent variable is usually on the x-axis (horizontal).' },
+                    { type: 'mc', q: 'If y = x², which is dependent?', opts: ['y', 'x', 'Both', 'Neither'],
+                    correct: 0,
+                        expl: 'y depends on the value of x. y is dependent.' },
+                    { type: 'mc', q: 'A plant grows 2 cm per week. Dependent variable?', opts: ['Height', 'Weeks',
+                            'Growth rate', 'Soil'
+                        ], correct: 0, expl: 'Height depends on the number of weeks. Height is dependent.' },
+                    { type: 'mc', q: 'In a graph, dependent variable is on the...', opts: ['y-axis', 'x-axis',
+                            'Title', 'Legend'
+                        ], correct: 0, expl: 'Dependent variable (output) goes on the y-axis (vertical).' },
+                    { type: 'mc', q: 'You choose how many tickets to buy. Total cost depends on tickets. Independent?',
+                        opts: ['Tickets', 'Cost', 'Both', 'Neither'], correct: 0,
+                        expl: 'Number of tickets is independent (you choose it).' },
+                ],
+                '4-9': [
+                    { type: 'mc', q: 'Pattern: 3, 6, 9, 12... Rule?', opts: ['Add 3', 'Add 2', 'Multiply by 2',
+                            'Add 4'
+                        ], correct: 0, expl: 'Each term increases by 3: 3+3=6, 6+3=9, etc.' },
+                    { type: 'mc', q: 'Equation for pattern: 2, 4, 6, 8... (nth term)', opts: ['y = 2n', 'y = n + 2',
+                            'y = n²', 'y = 2n + 1'
+                        ], correct: 0, expl: '1st=2, 2nd=4, 3rd=6 → y = 2n.' },
+                    { type: 'mc', q: 'Pattern: 5, 8, 11, 14... What is the rule?', opts: ['Add 3', 'Add 5',
+                            'Multiply by 2', 'Add 2'
+                        ], correct: 0, expl: '5+3=8, 8+3=11, 11+3=14. Add 3 each time.' },
+                    { type: 'mc', q: 'Equation for: starts at 1, adds 4 each time.', opts: ['y = 4n − 3', 'y = 4n',
+                            'y = n + 4', 'y = 4n + 1'
+                        ], correct: 0, expl: '1st=1=4×1−3, 2nd=5=4×2−3, 3rd=9=4×3−3. So y=4n−3.' },
+                    { type: 'mc', q: 'What is the 5th term of: 10, 20, 30, 40...?', opts: ['50', '45', '60', '40'],
+                        correct: 0, expl: 'Add 10 each time: 10,20,30,40,50. 5th term = 50.' },
+                    { type: 'mc', q: 'Rule: y = 3n. What are the first 3 terms?', opts: ['3, 6, 9', '1, 2, 3',
+                            '3, 9, 27', '0, 3, 6'
+                        ], correct: 0, expl: 'n=1→3, n=2→6, n=3→9.' },
+                    { type: 'mc', q: 'Pattern: 1, 4, 9, 16... Equation?', opts: ['y = n²', 'y = 2n', 'y = n + 3',
+                            'y = 3n − 2'
+                        ], correct: 0, expl: '1=1², 4=2², 9=3², 16=4². So y = n².' },
+                    { type: 'mc', q: 'Find the 10th term of: 7, 14, 21, 28...', opts: ['70', '63', '77', '35'],
+                        correct: 0, expl: 'Pattern is 7n. 10th = 7×10 = 70.' },
+                    { type: 'mc', q: 'A sequence starts at 2 and doubles each time. 4th term?', opts: ['16', '8', '6',
+                            '32'
+                        ], correct: 0, expl: '2, 4, 8, 16. The 4th term is 16.' },
+                    { type: 'mc', q: 'Equation: y = 5n − 1. Find the 3rd term.', opts: ['14', '15', '4', '10'],
+                        correct: 0, expl: 'n=3: y = 5×3 − 1 = 15 − 1 = 14.' },
+                ],
+                '4-10': [
+                    { type: 'mc', q: 'A table shows (0,0), (1,2), (2,4). Equation?', opts: ['y = 2x', 'y = x + 2',
+                            'y = x²', 'y = 2x + 1'
+                        ], correct: 0, expl: 'When x=0,y=0; x=1,y=2; x=2,y=4. This fits y = 2x.' },
+                    { type: 'coordinate', q: 'Plot the point from the table: when x=2, y=6. Place at (2,6).',
+                        correctX: 2, correctY: 6, rangeX: [0, 5], rangeY: [0, 8],
+                        expl: 'The table gives the point (2,6). Move 2 right, 6 up from origin.' },
+                    { type: 'mc', q: 'Which equation matches: (1,3), (2,5), (3,7)?', opts: ['y = 2x + 1', 'y = 3x',
+                            'y = x + 2', 'y = 2x'
+                        ], correct: 0, expl: 'x=1: 2×1+1=3 ✓, x=2: 2×2+1=5 ✓, x=3: 2×3+1=7 ✓.' },
+                    { type: 'coordinate', q: 'Plot the point (3, 4) from the equation y = x + 1.',
+                        correctX: 3, correctY: 4, rangeX: [0, 6], rangeY: [0, 7],
+                        expl: 'When x=3, y=3+1=4. Plot at (3,4).' },
+                    { type: 'mc', q: 'A graph is a straight line through (0,0) and (1,3). Equation?', opts: ['y = 3x',
+                            'y = x + 3', 'y = x/3', 'y = 3x + 1'
+                        ], correct: 0, expl: 'Through origin with slope 3: y = 3x.' },
+                    { type: 'coordinate', q: 'Plot the point: when x=4, y=2. Place at (4,2).',
+                        correctX: 4, correctY: 2, rangeX: [0, 7], rangeY: [0, 5],
+                        expl: 'From the table, at x=4 the y-value is 2. Plot at (4,2).' },
+                    { type: 'mc', q: 'Table: (0,5), (1,6), (2,7). What is the equation?', opts: ['y = x + 5', 'y = 5x',
+                            'y = x + 4', 'y = 2x + 3'
+                        ], correct: 0, expl: 'At x=0,y=5; x=1,y=6; x=2,y=7. Pattern: y = x + 5.' },
+                    { type: 'mc', q: 'Which point lies on the graph of y = 2x?', opts: ['(3,6)', '(3,5)', '(2,5)',
+                            '(1,3)'
+                        ], correct: 0, expl: 'For x=3, y=2×3=6. So (3,6) is on the line.' },
+                    { type: 'coordinate', q: 'Plot the point (0, 3) from y = 2x + 3.',
+                        correctX: 0, correctY: 3, rangeX: [-2, 4], rangeY: [0, 7],
+                        expl: 'When x=0, y=2×0+3=3. The y-intercept is at (0,3).' },
+                    { type: 'mc', q: 'A line passes through (0,1) and (2,5). Its equation is...', opts: ['y = 2x + 1',
+                            'y = x + 1', 'y = 3x + 1', 'y = 2x'
+                        ], correct: 0, expl: 'Slope = (5−1)/(2−0)=2. y-intercept = 1. So y = 2x + 1.' },
+                ],
+            };
+
+            function buildTopicsGrid() {
+                const grid = document.getElementById('topicsGrid');
+                grid.innerHTML = '';
+                topics.forEach((t, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'topic-card';
+                    card.innerHTML =
+                        `<div style="font-size:1.8em;margin-bottom:4px;">${t.icon}</div><div class="topic-num">Topic ${t.num}</div><div class="topic-title">${t.title}</div>`;
+                    card.addEventListener('click', () => startQuiz(i));
+                    grid.appendChild(card);
+                });
+            }
+
+            function startQuiz(ti) {
+                currentTopicIndex = ti;
+                currentQuestionIndex = 0;
+                score = 0;
+                answered = false;
+                miniGameActive = false;
+                interactiveCanvasData = null;
+                document.getElementById('quizScore').textContent = '0';
+                document.getElementById('quizTopicLabel').textContent = 'Topic ' + topics[ti].num;
+                document.getElementById('progressBar').style.width = '0%';
+                document.getElementById('feedbackMsg').textContent = '';
+                document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('stepByStep').classList.add('hidden');
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('btnCheckInteractive').classList.add('hidden');
+                document.getElementById('mcOptions').innerHTML = '';
+                document.getElementById('interactiveContainer').classList.add('hidden');
+                showScreen('screenQuiz');
+                renderQuestion();
+            }
+
+            function shuffleArray(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(
+                        Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+            function renderQuestion() {
+                const qData = allQuestions[topics[currentTopicIndex].id][currentQuestionIndex];
+                answered = false;
+                interactiveCanvasData = null;
+                document.getElementById('qNum').textContent = currentQuestionIndex + 1;
+                document.getElementById('questionText').textContent = qData.q;
+                document.getElementById('progressBar').style.width = ((currentQuestionIndex) / 10 * 100) + '%';
+                document.getElementById('feedbackMsg').textContent = '';
+                document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('stepByStep').classList.add('hidden');
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('btnCheckInteractive').classList.add('hidden');
+                document.getElementById('mcOptions').innerHTML = '';
+                document.getElementById('interactiveContainer').classList.add('hidden');
+                if (qData.type === 'mc') {
+                    document.getElementById('mcOptions').classList.remove('hidden');
+                    const sh = shuffleArray(qData.opts);
+                    qData._shuffledOpts = sh;
+                    qData._shuffledCorrect = sh.indexOf(qData.opts[qData.correct]);
+                    const grid = document.getElementById('mcOptions');
+                    sh.forEach((opt, i) => {
+                        const btn = document.createElement('button');
+                        btn.className = 'option-btn';
+                        btn.textContent = opt;
+                        btn.addEventListener('click', () => handleMC(i, qData));
+                        grid.appendChild(btn);
+                    });
+                } else if (qData.type === 'numberline') {
+                    document.getElementById('interactiveContainer').classList.remove('hidden');
+                    document.getElementById('btnCheckInteractive').classList.remove('hidden');
+                    buildNumberLine(qData);
+                } else if (qData.type === 'coordinate') {
+                    document.getElementById('interactiveContainer').classList.remove('hidden');
+                    document.getElementById('btnCheckInteractive').classList.remove('hidden');
+                    buildCoordinate(qData);
+                }
+            }
+
+            function buildNumberLine(qData) {
+                const container = document.getElementById('interactiveContainer');
+                container.innerHTML = '';
+                const canvas = document.createElement('canvas');
+                canvas.className = 'interactive-canvas';
+                canvas.width = 520;
+                canvas.height = 130;
+                canvas.style.width = '100%';
+                canvas.style.height = 'auto';
+                canvas.style.maxWidth = '520px';
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width,
+                    H = canvas.height,
+                    pad = 60,
+                    lineY = H / 2 + 15;
+                const range = qData.range,
+                    span = range[1] - range[0],
+                    xScale = (W - 2 * pad) / span;
+                const toX = v => pad + (v - range[0]) * xScale;
+                interactiveCanvasData = { type: 'numberline', canvas, qData, placed: null };
+
+                function draw(pv) {
+                    ctx.clearRect(0, 0, W, H);
+                    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+                    ctx.fillRect(0, 0, W, H);
+                    ctx.strokeStyle = '#b0b8c6';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(pad - 10, lineY);
+                    ctx.lineTo(W - pad + 10, lineY);
+                    ctx.stroke();
+                    ctx.fillStyle = '#b0b8c6';
+                    ctx.beginPath();
+                    ctx.moveTo(W - pad + 10, lineY);
+                    ctx.lineTo(W - pad - 5, lineY - 7);
+                    ctx.lineTo(W - pad - 5, lineY + 7);
+                    ctx.fill();
+                    const step = span <= 5 ? 0.5 : 1;
+                    for (let v = range[0]; v <= range[1]; v += step) {
+                        const sx = toX(v);
+                        ctx.strokeStyle = '#666';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(sx, lineY - 10);
+                        ctx.lineTo(sx, lineY + 10);
+                        ctx.stroke();
+                        ctx.fillStyle = '#ccc';
+                        ctx.font = '11px Segoe UI';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(v % 1 === 0 ? v : v.toFixed(1), sx, lineY + 28);
+                    }
+                    const zx = toX(0);
+                    ctx.fillStyle = '#2ecc71';
+                    ctx.beginPath();
+                    ctx.arc(zx, lineY, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 12px Segoe UI';
+                    ctx.fillText('0', zx, lineY - 16);
+                    if (pv !== null) {
+                        const px = toX(pv);
+                        ctx.fillStyle = '#e8735a';
+                        ctx.beginPath();
+                        ctx.arc(px, lineY, 10, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#fff';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 11px Segoe UI';
+                        ctx.fillText(pv.toFixed(2), px, lineY - 20);
+                    }
+                }
+                draw(null);
+                canvas.addEventListener('click', e => {
+                    if (answered) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const mx = (e.clientX - rect.left) * (W / rect.width);
+                    const val = Math.round(((mx - pad) / xScale + range[0]) * 100) / 100;
+                    const clamped = Math.max(range[0], Math.min(range[1], val));
+                    interactiveCanvasData.placed = clamped;
+                    draw(clamped);
+                });
+                container.appendChild(canvas);
+            }
+
+            function buildCoordinate(qData) {
+                const container = document.getElementById('interactiveContainer');
+                container.innerHTML = '';
+                const canvas = document.createElement('canvas');
+                canvas.className = 'interactive-canvas';
+                canvas.width = 380;
+                canvas.height = 380;
+                canvas.style.width = '100%';
+                canvas.style.height = 'auto';
+                canvas.style.maxWidth = '380px';
+                const ctx = canvas.getContext('2d');
+                const W = canvas.width,
+                    H = canvas.height,
+                    pad = 40;
+                const rx = qData.rangeX,
+                    ry = qData.rangeY;
+                const xSpan = rx[1] - rx[0],
+                    ySpan = ry[1] - ry[0];
+                const xScale = (W - 2 * pad) / xSpan,
+                    yScale = (H - 2 * pad) / ySpan;
+                const ox = pad + (0 - rx[0]) * xScale,
+                    oy = pad + (ry[1] - 0) * yScale;
+                const toS = (px, py) => ({ x: pad + (px - rx[0]) * xScale, y: pad + (ry[1] - py) * yScale });
+                interactiveCanvasData = { type: 'coordinate', canvas, qData, placed: null };
+
+                function draw(pl) {
+                    ctx.clearRect(0, 0, W, H);
+                    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+                    ctx.fillRect(0, 0, W, H);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+                    ctx.lineWidth = 1;
+                    for (let x = rx[0]; x <= rx[1]; x++) { const sx = toS(x, 0).x;
+                        ctx.beginPath();
+                        ctx.moveTo(sx, pad);
+                        ctx.lineTo(sx, H - pad);
+                        ctx.stroke(); }
+                    for (let y = ry[0]; y <= ry[1]; y++) { const sy = toS(0, y).y;
+                        ctx.beginPath();
+                        ctx.moveTo(pad, sy);
+                        ctx.lineTo(W - pad, sy);
+                        ctx.stroke(); }
+                    ctx.strokeStyle = '#ccc';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(pad, oy);
+                    ctx.lineTo(W - pad, oy);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(ox, pad);
+                    ctx.lineTo(ox, H - pad);
+                    ctx.stroke();
+                    ctx.fillStyle = '#b0b8c6';
+                    ctx.font = '10px Segoe UI';
+                    ctx.textAlign = 'center';
+                    for (let x = rx[0]; x <= rx[1]; x++) { if (x === 0) continue;
+                        ctx.fillText(x, toS(x, 0).x, oy + 16); }
+                    for (let y = ry[0]; y <= ry[1]; y++) { if (y === 0) continue;
+                        ctx.fillText(y, ox - 18, toS(0, y).y + 4); }
+                    ctx.fillStyle = '#2ecc71';
+                    ctx.fillText('0', ox - 12, oy + 16);
+                    if (pl) {
+                        const sp = toS(pl.x, pl.y);
+                        ctx.fillStyle = '#e8735a';
+                        ctx.beginPath();
+                        ctx.arc(sp.x, sp.y, 9, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#fff';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 10px Segoe UI';
+                        ctx.fillText(`(${pl.x},${pl.y})`, sp.x, sp.y - 16);
+                    }
+                }
+                draw(null);
+                canvas.addEventListener('click', e => {
+                    if (answered) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const mx = (e.clientX - rect.left) * (W / rect.width);
+                    const my = (e.clientY - rect.top) * (H / rect.height);
+                    const vx = Math.round(((mx - pad) / xScale + rx[0]) * 100) / 100;
+                    const vy = Math.round((ry[1] - (my - pad) / yScale) * 100) / 100;
+                    const cx = Math.max(rx[0], Math.min(rx[1], vx));
+                    const cy = Math.max(ry[0], Math.min(ry[1], vy));
+                    interactiveCanvasData.placed = { x: cx, y: cy };
+                    draw({ x: cx, y: cy });
+                });
+                container.appendChild(canvas);
+            }
+
+            function handleMC(chosen, qData) {
+                if (answered) return;
+                answered = true;
+                const btns = document.querySelectorAll('#mcOptions .option-btn');
+                btns.forEach(b => b.disabled = true);
+                const ok = chosen === qData._shuffledCorrect;
+                processAnswer(ok, qData, () => {
+                    if (ok) btns[chosen].classList.add('correct-flash');
+                    else { btns[chosen].classList.add('wrong-flash');
+                        btns[qData._shuffledCorrect].classList.add('correct-flash'); }
+                });
+            }
+
+            document.getElementById('btnCheckInteractive').addEventListener('click', () => {
+                if (answered || !interactiveCanvasData) return;
+                const d = interactiveCanvasData;
+                const qData = d.qData;
+                let ok = false;
+                if (d.type === 'numberline') {
+                    if (d.placed === null) return;
+                    ok = Math.abs(d.placed - qData.correctX) < 0.2;
+                    const ctx = d.canvas.getContext('2d');
+                    const W = d.canvas.width,
+                        H = d.canvas.height,
+                        pad = 60,
+                        lineY = H / 2 + 15;
+                    const span = qData.range[1] - qData.range[0],
+                        xScale = (W - 2 * pad) / span;
+                    const cx = pad + (qData.correctX - qData.range[0]) * xScale;
+                    ctx.fillStyle = '#2ecc71';
+                    ctx.beginPath();
+                    ctx.arc(cx, lineY, 11, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 11px Segoe UI';
+                    ctx.fillText('✓', cx - 8, lineY - 20);
+                } else if (d.type === 'coordinate') {
+                    if (!d.placed) return;
+                    ok = Math.abs(d.placed.x - qData.correctX) < 0.35 && Math.abs(d.placed.y - qData.correctY) <
+                        0.35;
+                    const ctx = d.canvas.getContext('2d');
+                    const W = d.canvas.width,
+                        H = d.canvas.height,
+                        pad = 40;
+                    const rx = qData.rangeX,
+                        ry = qData.rangeY;
+                    const xScale = (W - 2 * pad) / (rx[1] - rx[0]),
+                        yScale = (H - 2 * pad) / (ry[1] - ry[0]);
+                    const sx = pad + (qData.correctX - rx[0]) * xScale;
+                    const sy = pad + (ry[1] - qData.correctY) * yScale;
+                    ctx.fillStyle = '#2ecc71';
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, 11, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 11px Segoe UI';
+                    ctx.fillText('✓', sx - 7, sy - 17);
+                }
+                processAnswer(ok, qData, () => { document.getElementById('btnCheckInteractive').classList.add(
+                        'hidden'); });
+            });
+
+            function processAnswer(ok, qData, visualCb) {
+                answered = true;
+                const fb = document.getElementById('feedbackMsg');
+                const step = document.getElementById('stepByStep');
+                if (ok) {
+                    score++;
+                    document.getElementById('quizScore').textContent = score;
+                    fb.textContent = ['⭐ Brilliant!', '🎯 Perfect!', '💪 Great job!', '🔥 Nailed it!', '✨ Wonderful!'][
+                        Math.floor(Math.random() * 5)
+                    ];
+                    fb.className = 'feedback-msg correct';
+                    soundCorrect();
+                    spawnConfetti();
+                    step.classList.add('hidden');
+                } else {
+                    fb.textContent = ['Oh oh! See below 👇', 'Almost! Here\'s how: 📝', 'No worries! Learn: 🔍'][Math.floor(
+                        Math.random() * 3)];
+                    fb.className = 'feedback-msg wrong';
+                    soundWrong();
+                    step.classList.remove('hidden');
+                    step.innerHTML = '<strong>📝 Step by step:</strong><br>' + qData.expl.replace(/\n/g, '<br>');
+                }
+                if (visualCb) visualCb();
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('nextBtn').focus();
+            }
+
+            function nextQuestion() {
+                currentQuestionIndex++;
+                document.getElementById('stepByStep').classList.add('hidden');
+                document.getElementById('feedbackMsg').textContent = '';
+                document.getElementById('feedbackMsg').className = 'feedback-msg';
+                document.getElementById('interactiveContainer').classList.add('hidden');
+                document.getElementById('btnCheckInteractive').classList.add('hidden');
+                document.getElementById('mcOptions').innerHTML = '';
+                interactiveCanvasData = null;
+                document.getElementById('progressBar').style.width = ((currentQuestionIndex) / 10 * 100) + '%';
+                if (currentQuestionIndex === 5 && !miniGameActive) { miniGameActive = true;
+                    startMiniGame(); return; }
+                if (currentQuestionIndex >= 10) { showResults(); return; }
+                renderQuestion();
+            }
+
+            function spawnConfetti() {
+                const em = ['⭐', '✨', '🌟', '💫', '🎉', '🧭'];
+                for (let i = 0; i < 10; i++) setTimeout(() => { const p = document.createElement('span');
+                    p.className = 'confetti-piece';
+                    p.textContent = em[Math.floor(Math.random() * em.length)];
+                    p.style.left = Math.random() * 90 + '%';
+                    p.style.top = Math.random() * 25 + '%';
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 1800); }, i * 40);
+            }
+
+            function startMiniGame() {
+                const games = ['bubbles', 'gems', 'stars'];
+                const pick = games[Math.floor(Math.random() * 3)];
+                document.getElementById('miniGameTitle').textContent = pick === 'bubbles' ? '🫧 Bubble Pop! 🫧' : pick ===
+                    'gems' ? '💎 Gem Catch! 💎' : '⭐ Star Shower! ⭐';
+                document.getElementById('miniGameDesc').textContent = 'Tap them before they float away!';
+                miniPopCount = 0;
+                miniTimerSec = 15;
+                document.getElementById('miniPopCount').textContent = '0';
+                document.getElementById('miniTimer').textContent = '15s';
+                const area = document.getElementById('miniGameArea');
+                area.querySelectorAll('.bubble,.gem-item,.star-item').forEach(e => e.remove());
+                showScreen('screenMiniGame');
+                if (miniInterval) clearInterval(miniInterval);
+                if (spawnInterval) clearInterval(spawnInterval);
+                miniInterval = setInterval(() => { miniTimerSec--;
+                    document.getElementById('miniTimer').textContent = miniTimerSec + 's'; if (miniTimerSec <= 0)
+                        endMiniGame(); }, 1000);
+                const sf = pick === 'bubbles' ? spawnBubble : pick === 'gems' ? spawnGem : spawnStar;
+                spawnInterval = setInterval(sf, 500);
+                setTimeout(sf, 80);
+                setTimeout(sf, 250);
+            }
+
+            function spawnBubble() { if (miniTimerSec <= 0) return;
+                spawnItem('bubble', ['🫧', '🫧', '🔵', '🟦']); }
+
+            function spawnGem() { if (miniTimerSec <= 0) return;
+                spawnItem('gem-item', ['💎', '💎', '🟢', '🔷', '💠']); }
+
+            function spawnStar() { if (miniTimerSec <= 0) return;
+                spawnItem('star-item', ['⭐', '🌟', '✨', '💫']); }
+
+            function spawnItem(cls, emojis) {
+                const area = document.getElementById('miniGameArea');
+                const el = document.createElement('span');
+                el.className = cls;
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 82 + '%';
+                el.style.bottom = '-60px';
+                el.style.fontSize = (2.4 + Math.random() * 2.6) + 'em';
+                const dur = 2.6 + Math.random() * 3.2;
+                el.style.animationDuration = dur + 's';
+                el.addEventListener('pointerdown', e => { e.preventDefault(); if (el.classList.contains('popped'))
+                        return;
+                    el.classList.add('popped');
+                    miniPopCount++;
+                    document.getElementById('miniPopCount').textContent = miniPopCount;
+                    soundPop();
+                    setTimeout(() => el.remove(), 300); });
+                area.appendChild(el);
+                setTimeout(() => { if (!el.classList.contains('popped')) el.remove(); }, dur * 1000 + 200);
+            }
+
+            function endMiniGame() { clearInterval(miniInterval);
+                clearInterval(spawnInterval);
+                miniInterval = null;
+                spawnInterval = null;
+                document.getElementById('miniGameArea').querySelectorAll('.bubble,.gem-item,.star-item').forEach(e => e
+                    .remove()); if (currentQuestionIndex >= 10) showResults();
+                else { renderQuestion();
+                    showScreen('screenQuiz'); } }
+
+            function showResults() { if (miniInterval) clearInterval(miniInterval); if (spawnInterval) clearInterval(
+                    spawnInterval);
+                document.getElementById('resultsScore').textContent = score + ' / 10';
+                buildLeaderboard();
+                showScreen('screenResults'); if (score >= 8) soundCheer(); if (score === 10) { for (let i = 0; i < 5; i++)
+                        setTimeout(spawnConfetti, i * 300); } }
+
+            function buildLeaderboard() {
+                const lb = document.getElementById('leaderboardArea');
+                const fic = ['Nadia', 'Karim', 'Yara', 'Tarek', 'Salma', 'Rami', 'Dina', 'Hassan', 'Mona'];
+                let data = [{ name: studentName, score: score, isStudent: true }];
+                fic.forEach(n => { if (n.toLowerCase() !== studentName.toLowerCase()) { let s = Math.floor(Math.random() *
+                            6) + 4; if (s === score && score < 10) s = score + (Math.random() > 0.5 ? 1 : -1); if (s <
+                            0) s = 0; if (s > 10) s = 10;
+                        data.push({ name: n, score: s, isStudent: false }); } });
+                data.sort((a, b) => b.score - a.score);
+                let html =
+                    '<h3 style="color:var(--emerald-light);text-align:center;">🏅 Explorer Leaderboard 🏅</h3>';
+                data.forEach((d, i) => { let cls = '',
+                        badge = '🏅'; if (i === 0) { cls = 'gold-row';
+                        badge = '🥇'; } else if (i === 1) { cls = 'silver-row';
+                        badge = '🥈'; } else if (i === 2) { cls = 'bronze-row';
+                        badge = '🥉'; }
+                    html +=
+                        `<div class="lb-row ${cls}"><span style="font-size:1.3em;font-weight:900;width:36px;text-align:center;">${badge}</span><span style="flex:1;font-weight:600;${d.isStudent?'color:#5dfc9e;font-weight:900;':'color:#e0e0e0;'}">${d.name}${d.isStudent?' 🧭':''}</span><span style="font-weight:800;color:var(--emerald-light);">${d.score}/10</span></div>`; });
+                lb.innerHTML = html;
+            }
+
+            function showCertificateScreen() { document.getElementById('certStudentName').textContent = studentName;
+                document.getElementById('certScore').textContent = score + ' / 10';
+                showScreen('screenCertificate'); }
+
+            function goToResultsFromCert() { showScreen('screenResults'); }
+
+            function printCertificate() { const cd = document.getElementById('certificateContent').cloneNode(true); const w =
+                    window.open('', '_blank', 'width=700,height=800');
+                w.document.write(
+                    `<!DOCTYPE html><html><head><title>Certificate - Mr. Akram</title><style>body{font-family:'Segoe UI',Arial;background:#0a0f1a;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;}.certificate{background:linear-gradient(135deg,#111b2a,#1a2a3a);border:6px double #2ecc71;border-radius:24px;padding:40px;text-align:center;max-width:500px;}h2{color:#5dfc9e;font-size:1.8em;}.student-name{font-size:2.5em;font-weight:900;}.cert-score{font-size:3.5em;color:#2ecc71;font-weight:900;}.signature{margin-top:30px;border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;font-style:italic;color:#b0b8c6;}.signature strong{color:#5dfc9e;font-size:1.3em;font-style:normal;}</style></head><body>${cd.outerHTML}</body></html>`
+                    );
+                w.document.close();
+                setTimeout(() => { w.print(); }, 500); }
+
+            function restartSameTopic() { if (currentTopicIndex >= 0) startQuiz(currentTopicIndex);
+                else goToTopics(); }
+            document.getElementById('btnStartAdventure').addEventListener('click', goToNameEntry);
+            document.getElementById('btnConfirmName').addEventListener('click', confirmName);
+            document.getElementById('btnChangeName').addEventListener('click', goBackToWelcome);
+            document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+            document.getElementById('btnRetry').addEventListener('click', restartSameTopic);
+            document.getElementById('btnAllTopics').addEventListener('click', goToTopics);
+            document.getElementById('btnViewCertificate').addEventListener('click', showCertificateScreen);
+            document.getElementById('btnHome').addEventListener('click', goBackToWelcome);
+            document.getElementById('btnPrint').addEventListener('click', printCertificate);
+            document.getElementById('btnBackToResults').addEventListener('click', goToResultsFromCert);
+            document.getElementById('studentNameInput').addEventListener('keydown', e => { if (e.key === 'Enter')
+                    confirmName(); });
+            buildTopicsGrid();
+            console.log('🧭 AID Math Explorer · Topics 4-1 to 4-10 ready!');
+        })();
+    </script>
+</body>
+</html>
